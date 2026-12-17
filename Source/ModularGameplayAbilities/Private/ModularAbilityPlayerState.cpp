@@ -1,9 +1,14 @@
 ﻿#include "ModularAbilityPlayerState.h"
 
+#include "Components/GameFrameworkComponentManager.h"
 #include "ActorComponent/ModularAbilitySystemComponent.h"
 #include "GameplayTagStack.h"
+#include "DataAsset/AbilityPawnData.h"
+#include "GameplayAbilities/ModularAbilitySet.h"
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(ModularAbilityPlayerState)
+
+const FName AModularAbilityPlayerState::NAME_AbilityReady("AbilitiesReady");
 
 AModularAbilityPlayerState::AModularAbilityPlayerState(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)
@@ -11,9 +16,24 @@ AModularAbilityPlayerState::AModularAbilityPlayerState(const FObjectInitializer&
 	ModularAbilitySystemComponent = CreateDefaultSubobject<UModularAbilitySystemComponent>("AbilitySystemComponent");
 }
 
-UModularAbilitySystemComponent* AModularAbilityPlayerState::GetAbilitySystemComponent() const
+void AModularAbilityPlayerState::SetPawnData(const UModularPawnData* InPawnData)
 {
-	return GetModularAbilitySystemComponent();
+	Super::SetPawnData(InPawnData);
+	
+	for (const UModularAbilitySet* AbilitySet : GetAbilityPawnData()->AbilitySets)
+	{
+		if (AbilitySet)
+		{
+			AbilitySet->GiveToAbilitySystem(ModularAbilitySystemComponent, nullptr);
+		}
+	}
+
+	UGameFrameworkComponentManager::SendGameFrameworkComponentExtensionEvent(this, NAME_AbilityReady);
+}
+
+const UAbilityPawnData* AModularAbilityPlayerState::GetAbilityPawnData() const
+{
+	return CastChecked<UAbilityPawnData>(PawnData);
 }
 
 void AModularAbilityPlayerState::GetLifetimeReplicatedProps(TArray< FLifetimeProperty > & OutLifetimeProps) const

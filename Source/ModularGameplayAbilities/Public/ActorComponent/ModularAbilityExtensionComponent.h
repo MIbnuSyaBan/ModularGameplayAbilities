@@ -67,7 +67,7 @@ protected:
 	 *
 	 * @todo Look at Unreal service/singleton model to replace this convoluted startup.
 	 */
-	UPROPERTY()
+	UPROPERTY(Transient)
 	TObjectPtr<UModularAbilitySystemComponent> AbilitySystemComponent;
 
 	/** Delegate fired when our pawn becomes the ability system's avatar actor */

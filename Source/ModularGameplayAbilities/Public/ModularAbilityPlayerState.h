@@ -1,23 +1,30 @@
 ﻿#pragma once
 
-#include "GameplayTagStack.h"
-#include "ModularPlayerState.h"
+#include "AbilitySystemInterface.h"
 #include "ActorComponent/ModularAbilitySystemComponent.h"
 #include "Player/ModularExperiencePlayerState.h"
 
 #include "ModularAbilityPlayerState.generated.h"
 
+class UAbilityPawnData;
 UCLASS(Config = "Game")
-class MODULARGAMEPLAYABILITIES_API AModularAbilityPlayerState : public AModularExperiencePlayerState
+class MODULARGAMEPLAYABILITIES_API AModularAbilityPlayerState : public AModularExperiencePlayerState, public IAbilitySystemInterface
 {
 	GENERATED_BODY()
 
 public:
 	AModularAbilityPlayerState(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());
-
+	
+	static const FName NAME_AbilityReady;
+	
+	virtual void SetPawnData(const UModularPawnData* InPawnData) override;
+	const UAbilityPawnData* GetAbilityPawnData() const;
 	UFUNCTION(BlueprintCallable, Category = "Lyra|PlayerState")
 	UModularAbilitySystemComponent* GetModularAbilitySystemComponent() const { return ModularAbilitySystemComponent; }
-	virtual UModularAbilitySystemComponent* GetAbilitySystemComponent() const;
+
+	//Begin IAbilitySystemInterface
+	virtual UAbilitySystemComponent* GetAbilitySystemComponent() const override {return ModularAbilitySystemComponent;}
+	//End IAbilitySystemInterface
 
 	// Adds a specified number of stacks to the tag (does nothing if StackCount is below 1).
 	UFUNCTION(BlueprintCallable, BlueprintAuthorityOnly, Category = "ModularAbility")

@@ -55,9 +55,9 @@ void UModularAbilityExtensionComponent::InitializeAbilitySystem(UModularAbilityS
 	{
 		UE_LOG(LogModularGameplayAbilities, Log, TEXT("Existing avatar (authority=%d)"), ExistingAvatar->HasAuthority() ? 1 : 0);
 
-		// There is already a pawn acting as the ASC's avatar, so we need to kick it out
-		// This can happen on clients if they're lagged: their new pawn is spawned + possessed before the dead one is removed
-		ensure(!ExistingAvatar->HasAuthority());
+		// There is already a pawn acting as the ASC's avatar, so we need to kick it out.
+		// This can happen on clients if they're lagged, or during an authoritative pawn
+		// replacement before the old pawn's extension component has uninitialized the ASC.
 
 		if (UModularAbilityExtensionComponent* OtherExtensionComponent = ExistingAvatar->FindComponentByClass<UModularAbilityExtensionComponent>())
 		{

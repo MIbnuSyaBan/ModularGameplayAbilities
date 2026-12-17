@@ -8,18 +8,6 @@ public class ModularGameplayAbilities : ModuleRules
 	{
 		PCHUsage = ModuleRules.PCHUsageMode.UseExplicitOrSharedPCHs;
 		
-		PublicIncludePaths.AddRange(
-			new string[] {
-			}
-			);
-				
-		
-		PrivateIncludePaths.AddRange(
-			new string[] {
-			}
-			);
-			
-		
 		PublicDependencyModuleNames.AddRange(
 			new string[]
 			{
@@ -28,7 +16,9 @@ public class ModularGameplayAbilities : ModuleRules
 				"GameplayAbilities",
 				"ModalCamera",
 				"ModularGameplay",
-				"ModularGameplayExperiences"
+				"ModularGameplayExperiences",
+				"GameplayAbilities",
+				"CommonGame"
 			}
 			);
 			
@@ -45,17 +35,9 @@ public class ModularGameplayAbilities : ModuleRules
 				"GameplayTasks",
 				"ModularGameplayActors",
 				"ModularGameplayData",
-				"ModularGameplayExperiences",
 				"NetCore",
 				"Slate",
 				"SlateCore",
-			}
-			);
-		
-		
-		DynamicallyLoadedModuleNames.AddRange(
-			new string[]
-			{
 			}
 			);
 	}

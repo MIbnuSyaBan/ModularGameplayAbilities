@@ -2,7 +2,7 @@
 
 #pragma once
 
-#include "CoreMinimal.h"
+
 #include "GameplayAbilitySpec.h"
 #include "Abilities/GameplayAbility.h"
 #include "ModularAbilityCost.generated.h"
